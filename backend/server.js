@@ -8,7 +8,7 @@ require("dotenv").config({ path: path.join(__dirname, ".env") });
 const app = express();
  
 app.use(cors({
-    origin: "http://localhost:5173"
+    origin: "https://jwt-student-app-kappa.vercel.app/"
 }));
 app.use(express.json());
  
@@ -24,7 +24,7 @@ async function initializeUser() {
     const hashedPassword = await bcrypt.hash("123", 10);
     users.push({
         id: 1,
-        username: "sush",
+        username: "sushanth",
         password: hashedPassword
     });
 }
