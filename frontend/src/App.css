@@ -96,3 +96,49 @@ tbody tr { transition: background .2s; }tbody tr:hover { background: #fafaff; }
 @media (max-width: 850px) { .login-layout { gap: 35px; padding: 45px 0; }.welcome-card { padding: 35px; }.profile-wrap { margin-right: 0; }.profile-ring { width: 135px; height: 135px; }.content-grid { grid-template-columns: 1fr; } }
 @media (max-width: 620px) { .app-shell { width: calc(100% - 28px); }.topbar { height: 70px; }.topbar-tag { font-size: 8px; }.login-layout { min-height: auto; grid-template-columns: 1fr; padding: 42px 0; gap: 30px; }.login-intro h1 { font-size: 46px; }.login-card { padding: 27px 22px; }.welcome-card { flex-direction: column-reverse; align-items: flex-start; gap: 23px; padding: 28px 24px; }.profile-wrap { flex-direction: row; gap: 12px; }.profile-ring { width: 86px; height: 86px; }.welcome-card h1 { font-size: 34px; }.welcome-actions { flex-wrap: wrap; }.stats-grid { grid-template-columns: 1fr; gap: 10px; }.stat-card { grid-template-columns: 38px 1fr; align-items: center; column-gap: 12px; }.stat-icon { grid-row: span 3; margin: 0; }.stat-label,.stat-card strong,.stat-card small { grid-column: 2; }.section-heading { margin-top: 27px; }.live-label { font-size: 8px; }.panel { padding: 19px 15px; } }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+
+/* Royal luxe refinement */
+:root { color: #211b16; background: #f7f3eb; }
+body { background: radial-gradient(circle at 8% 8%,#f1e5cc 0,transparent 30%),radial-gradient(circle at 92% 82%,#e8dfcf 0,transparent 32%),#f7f3eb; }
+.topbar { border-bottom-color: #e5dac6; }
+.brand { color: #261d15; letter-spacing: 1.8px; }
+.brand-mark { background: linear-gradient(145deg,#b58a43,#725020); box-shadow: 0 8px 22px #8d6a3545; }
+.brand-light { color: #9b7944; }
+.topbar-tag { color: #927b55; }
+.status-dot { background: #c8a45e; box-shadow: 0 0 0 4px #c8a45e24; }
+.eyebrow { color: #a17b3e; letter-spacing: 2px; }
+.login-intro h1,.welcome-card h1 { font-family: 'Manrope',sans-serif; }
+.login-intro h1 span { color: #a47a38; }
+.intro-pills span { border-color: #e5d8c0; color: #806a49; background: #fffdf8; }
+.login-card,.panel,.stat-card { border-color: #e9dfce; box-shadow: 0 18px 50px #3d2d160d; }
+.login-card { border-radius: 25px; }
+.card-icon,.panel-symbol { background: #f4ecdc; color: #987038; }
+.login-card input,.panel input { border-color: #e7ddce; background: #fcfaf6; }
+.login-card input:focus,.panel input:focus { border-color: #b9965a; box-shadow: 0 0 0 4px #b9965a20; }
+.primary-btn { background: linear-gradient(110deg,#8d672e,#c29b57); box-shadow: 0 9px 22px #98713a38; }
+.primary-btn:hover { box-shadow: 0 13px 26px #98713a4a; }
+.welcome-card { min-height: 310px; padding: 48px 58px; border: 1px solid #c6a66d; border-radius: 27px; background: radial-gradient(circle at 80% 20%,#5d4a2c 0,transparent 30%),linear-gradient(118deg,#171a1d 0%,#2d2b27 52%,#4a3821 100%); box-shadow: 0 24px 55px #2d211b38; }
+.welcome-card:after { content: ''; position: absolute; inset: 10px; border: 1px solid #c6a66d55; border-radius: 19px; pointer-events: none; }
+.welcome-card h1 { font-size: clamp(34px,4.2vw,51px); letter-spacing: -2.4px; }
+.welcome-card p { color: #e0d4bd; max-width: 460px; line-height: 1.7; }
+.eyebrow.light { color: #d5b77e; }
+.profile-wrap { margin-right: 18px; }
+.profile-ring { width: 178px; height: 178px; padding: 5px; background: linear-gradient(135deg,#f4dfad,#a77b37,#f8e8bd); box-shadow: 0 0 0 7px #c9a45b20,0 18px 42px #0008; }
+.profile-photo { object-position: center 38%; border-color: #2b251d; }
+.profile-caption { color: #ead8b5; }
+.glass-btn { border-color: #c9a45b88; background: #d8b66a18; color: #f5e7c8; }
+.glass-btn:hover { background: #d8b66a35; }
+.section-heading h2,.panel h2 { color: #282117; }
+.stat-icon.purple { color: #987038; background: #f4ecdc; }
+.stat-icon.blue { color: #987038; background: #f4ecdc; }
+.stat-icon.green { color: #987038; background: #f4ecdc; }
+.stat-card strong { color: #2b241a; }
+.record-count { color: #8c672f; background: #f4ecdc; }
+.empty-state span { color: #987038; background: #f4ecdc; }
+.id-cell { color: #987038; }
+.dashboard-footer { color: #9d8b6e; }
+.dashboard-footer span { color: #b38a4c; }
+.toast-modal .toast-ok { background: #987038; }
+.toast-modal.toast-success .toast-ok { background: #987038; }
+@media (max-width:620px) { .welcome-card { padding: 30px 24px; }.profile-ring { width: 98px; height: 98px; } }
