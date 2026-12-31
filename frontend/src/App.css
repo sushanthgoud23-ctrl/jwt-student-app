@@ -65,3 +65,90 @@ th {
     color: green;
     font-weight: bold;
 }
+
+
+/* Modern toast notifications */
+.toast {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(390px, calc(100vw - 48px));
+    padding: 15px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    color: #fff;
+    box-shadow: 0 14px 38px rgba(15, 23, 42, 0.24);
+    backdrop-filter: blur(14px);
+    animation: toast-enter 280ms cubic-bezier(.2,.8,.2,1);
+}
+
+.toast-success {
+    background: linear-gradient(135deg, rgba(20, 110, 75, .97), rgba(15, 80, 65, .97));
+}
+
+.toast-error {
+    background: linear-gradient(135deg, rgba(170, 45, 55, .98), rgba(120, 30, 45, .98));
+}
+
+.toast-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .16);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.toast-message {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 600;
+}
+
+.toast .toast-close {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0 4px;
+    background: transparent;
+    color: rgba(255, 255, 255, .85);
+    font-size: 24px;
+    line-height: 1;
+}
+
+.toast .toast-close:hover {
+    background: transparent;
+    color: #fff;
+}
+
+@keyframes toast-enter {
+    from {
+        opacity: 0;
+        transform: translate3d(24px, -8px, 0) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@media (max-width: 520px) {
+    .toast {
+        top: 14px;
+        right: 14px;
+        width: calc(100vw - 28px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toast {
+        animation: none;
+    }
+}
