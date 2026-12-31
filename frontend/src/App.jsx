@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import "./App.css";
  
-const API = "https://jwt-student-app2-b2hk.onrender.com/";
+const API = "https://jwt-student-app2-b2hk.onrender.com/api";
  
 function App() {
     const [username, setUsername] = useState("");
@@ -77,13 +77,18 @@ function App() {
  
             setName("");
             setCourse("");
-            setMessage("Student added successfully!");
+            setMessage("Registration successful!");
+            window.alert("Registration successful! The student has been added.");
             await fetchStudents();
         } catch (error) {
-            setMessage(
-                error.response?.data?.message ||
-                "Unable to add student"
-            );
+            const errorMessage =
+                error.response?.data?.message || "Unable to add student";
+            setMessage(errorMessage);
+            if (error.response?.status === 409) {
+                window.alert("Duplicate record! This student is already registered for this course.");
+            } else {
+                window.alert(errorMessage);
+            }
         }
     };
  
