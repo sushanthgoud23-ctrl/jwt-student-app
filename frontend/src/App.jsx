@@ -136,10 +136,14 @@ function App() {
         <div className="container">
             <h1>Secure Student Management</h1>
             {toast && (
-                <div key={toast.id} className={`toast toast-${toast.type}`} role="status" aria-live="polite">
-                    <span className="toast-icon">{toast.type === "success" ? "✓" : "!"}</span>
-                    <span className="toast-message">{toast.message}</span>
-                    <button className="toast-close" type="button" onClick={() => setToast(null)} aria-label="Close notification">×</button>
+                <div className="toast-overlay" role="presentation" onClick={() => setToast(null)}>
+                    <div key={toast.id} className={`toast-modal toast-${toast.type}`} role="alertdialog" aria-modal="true" aria-live="assertive" onClick={e => e.stopPropagation()}>
+                        <button className="toast-close" type="button" onClick={() => setToast(null)} aria-label="Close notification">×</button>
+                        <div className="toast-icon">{toast.type === "success" ? "✓" : "✕"}</div>
+                        <h2>{toast.type === "success" ? "Success!" : "Something went wrong"}</h2>
+                        <p className="toast-message">{toast.message}</p>
+                        <button className="toast-ok" type="button" onClick={() => setToast(null)}>OK</button>
+                    </div>
                 </div>
             )}
  
