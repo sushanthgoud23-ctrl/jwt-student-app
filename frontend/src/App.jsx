@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "./App.css";
  
@@ -13,7 +13,17 @@ function App() {
     const [students, setStudents] = useState([]);
     const [name, setName] = useState("");
     const [course, setCourse] = useState("");
-    const [message, setMessage] = useState("");
+    const [toast, setToast] = useState(null);
+
+    const showToast = (message, type = "success") => {
+        setToast({ message, type, id: Date.now() });
+    };
+
+    useEffect(() => {
+        if (!toast) return;
+        const timer = setTimeout(() => setToast(null), 3500);
+        return () => clearTimeout(timer);
+    }, [toast]);
  
     // Login and receive the JWT from Express
     const handleLogin = async (e) => {
@@ -29,12 +39,13 @@ function App() {
  
             localStorage.setItem("token", receivedToken);
             setToken(receivedToken);
-            setMessage("Login successful!");
+            showToast("Login successful! Welcome back.", "success");
  
             await fetchStudents(receivedToken);
         } catch (error) {
-            setMessage(
-                error.response?.data?.message || "Login failed"
+            showToast(
+                error.response?.data?.message || "Login failed. Check your credentials.",
+                "error"
             );
         }
     };
@@ -53,9 +64,9 @@ function App() {
  
             setStudents(response.data.students);
         } catch (error) {
-            setMessage(
-                error.response?.data?.message ||
-                "Unable to fetch students"
+            showToast(
+                error.response?.data?.message || "Unable to fetch students",
+                "error"
             );
         }
     };
@@ -77,18 +88,17 @@ function App() {
  
             setName("");
             setCourse("");
-            setMessage("Registration successful!");
-            window.alert("Registration successful! The student has been added.");
+            showToast("Registration successful! Student has been added.", "success");
             await fetchStudents();
         } catch (error) {
             const errorMessage =
                 error.response?.data?.message || "Unable to add student";
-            setMessage(errorMessage);
-            if (error.response?.status === 409) {
-                window.alert("Duplicate record! This student is already registered for this course.");
-            } else {
-                window.alert(errorMessage);
-            }
+            showToast(
+                error.response?.status === 409
+                    ? "Duplicate record! This student is already registered for this course."
+                    : errorMessage,
+                "error"
+            );
         }
     };
  
@@ -105,10 +115,11 @@ function App() {
             );
  
             await fetchStudents();
-            setMessage("Student deleted successfully!");
+            showToast("Student deleted successfully!", "success");
         } catch (error) {
-            setMessage(
-                error.response?.data?.message || "Delete failed"
+            showToast(
+                error.response?.data?.message || "Delete failed",
+                "error"
             );
         }
     };
@@ -118,13 +129,19 @@ function App() {
         localStorage.removeItem("token");
         setToken("");
         setStudents([]);
-        setMessage("Logged out successfully");
+        showToast("Logged out successfully", "success");
     };
  
     return (
         <div className="container">
             <h1>Secure Student Management</h1>
-            <p className="message">{message}</p>
+            {toast && (
+                <div key={toast.id} className={`toast toast-${toast.type}`} role="status" aria-live="polite">
+                    <span className="toast-icon">{toast.type === "success" ? "✓" : "!"}</span>
+                    <span className="toast-message">{toast.message}</span>
+                    <button className="toast-close" type="button" onClick={() => setToast(null)} aria-label="Close notification">×</button>
+                </div>
+            )}
  
             {!token ? (
                 <form onSubmit={handleLogin} className="login">
