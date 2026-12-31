@@ -7,8 +7,18 @@ require("dotenv").config({ path: path.join(__dirname, ".env") });
  
 const app = express();
  
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://jwt-student-app-kappa.vercel.app"
+];
+
 app.use(cors({
-    origin: "https://jwt-student-app-kappa.vercel.app/"
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+        return callback(new Error("Not allowed by CORS"));
+    }
 }));
 app.use(express.json());
  
@@ -116,10 +126,24 @@ app.post("/api/students", verifyToken, (req, res) => {
         });
     }
  
+    const normalizedName = name.trim().toLowerCase();
+    const normalizedCourse = course.trim().toLowerCase();
+
+    const duplicate = students.some(student =>
+        student.name.trim().toLowerCase() === normalizedName &&
+        student.course.trim().toLowerCase() === normalizedCourse
+    );
+
+    if (duplicate) {
+        return res.status(409).json({
+            message: "Duplicate record! This student is already registered in this course."
+        });
+    }
+
     const newStudent = {
         id: Date.now(),
-        name,
-        course
+        name: name.trim(),
+        course: course.trim()
     };
  
     students.push(newStudent);
