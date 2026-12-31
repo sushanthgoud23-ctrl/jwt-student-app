@@ -152,3 +152,125 @@ th {
         animation: none;
     }
 }
+
+
+/* Center-screen success and error popup */
+.toast-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(10, 18, 32, .52);
+    backdrop-filter: blur(5px);
+    animation: overlay-fade-in .2s ease-out;
+}
+
+.toast-modal {
+    position: relative;
+    box-sizing: border-box;
+    width: min(420px, 100%);
+    padding: 38px 30px 30px;
+    border-radius: 22px;
+    background: #fff;
+    color: #1f2937;
+    text-align: center;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .28);
+    animation: modal-pop-in .28s cubic-bezier(.2,.8,.2,1);
+}
+
+.toast-modal .toast-icon {
+    display: grid;
+    place-items: center;
+    width: 104px;
+    height: 104px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    font-size: 66px;
+    line-height: 1;
+    font-weight: 700;
+    background: #e7f8ee;
+    color: #16a34a;
+    border: 7px solid #c8f0d6;
+}
+
+.toast-modal.toast-error .toast-icon {
+    background: #fff0f0;
+    color: #dc2626;
+    border-color: #ffd2d2;
+}
+
+.toast-modal h2 {
+    margin: 0 0 10px;
+    color: #172033;
+    font-size: 25px;
+}
+
+.toast-modal .toast-message {
+    display: block;
+    margin: 0 auto 24px;
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.toast-modal .toast-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    margin: 0;
+    padding: 2px 8px;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 28px;
+}
+
+.toast-modal .toast-close:hover {
+    background: transparent;
+    color: #334155;
+}
+
+.toast-modal .toast-ok {
+    min-width: 120px;
+    margin: 0;
+    padding: 11px 28px;
+    border-radius: 8px;
+    background: #1769aa;
+    font-weight: 600;
+}
+
+.toast-modal.toast-success .toast-ok {
+    background: #16a34a;
+}
+
+.toast-modal.toast-error .toast-ok {
+    background: #dc2626;
+}
+
+@keyframes overlay-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modal-pop-in {
+    from { opacity: 0; transform: scale(.82) translateY(12px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@media (max-width: 480px) {
+    .toast-modal {
+        padding: 34px 22px 24px;
+    }
+    .toast-modal .toast-icon {
+        width: 88px;
+        height: 88px;
+        font-size: 56px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toast-overlay, .toast-modal { animation: none; }
+}
